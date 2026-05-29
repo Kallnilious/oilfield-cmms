@@ -1,0 +1,33 @@
+@page "/work-orders"
+@* This makes the component available at the /work-orders URL. *@
+@rendermode InteractiveServer
+@* This specifies the interactive server render mode for Blazor Server-like behavior. *@
+
+@inject IWorkOrderService workOrderService 
+@* This injects the registered work order service into the component so it can be used in code. *@
+
+<PageTitle>Work Orders</PageTitle>
+<h1>Work Orders</h1>
+
+@if (workOrders is null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <ul>
+        @foreach (var workOrder in workOrders)
+        {
+            <li>@workOrder.Title</li>
+        }
+    </ul>
+}
+
+@code {
+    private List<WorkOrder>? workOrders;
+
+    protected override async Task OnInitializedAsync()
+    {
+        workOrders = await workOrderService.GetWorkOrdersAsync();
+    }
+}
